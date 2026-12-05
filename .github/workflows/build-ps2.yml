@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install ISO builder
-        run: apk add --no-cache cdrkit || apt-get update && apt-get install -y genisoimage
+        run: apk add --no-cache cdrkit
 
       - name: Compile POCKETCIV.ELF
         working-directory: ps2
