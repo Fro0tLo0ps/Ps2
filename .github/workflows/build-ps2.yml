@@ -15,8 +15,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ISO builder
-        run: apk add --no-cache cdrkit
+      - name: Install compiler runtime libs & ISO builder
+        run: apk add --no-cache gmp mpfr mpc1 cdrkit
 
       - name: Compile POCKETCIV.ELF directly with ee-gcc
         run: |
