@@ -1,0 +1,37 @@
+name: Build Pocket Civ PS2 ISO
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ps2-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: ps2dev/ps2sdk:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ISO builder
+        run: apk add --no-cache cdrkit || apt-get update && apt-get install -y genisoimage
+
+      - name: Compile POCKETCIV.ELF
+        working-directory: ps2
+        run: make
+
+      - name: Package Bootable PS2 ISO
+        working-directory: ps2
+        run: |
+          mkdir -p iso_root
+          cp POCKETCIV.ELF iso_root/POCKETCIV.ELF
+          printf "BOOT2 = cdrom0:\\POCKETCIV.ELF;1\r\nVER = 1.00\r\nVMODE = NTSC\r\n" > iso_root/SYSTEM.CNF
+          mkisofs -iso-level 1 -V "POCKETCIV" -o PocketCiv-PS2.iso iso_root
+
+      - name: Upload PocketCiv-PS2.iso
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketCiv-PS2-ISO
+          path: ps2/PocketCiv-PS2.iso
