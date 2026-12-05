@@ -19,11 +19,9 @@ jobs:
         run: apk add --no-cache cdrkit
 
       - name: Compile POCKETCIV.ELF
-        working-directory: ps2
         run: make
 
       - name: Package Bootable PS2 ISO
-        working-directory: ps2
         run: |
           mkdir -p iso_root
           cp POCKETCIV.ELF iso_root/POCKETCIV.ELF
@@ -34,4 +32,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PocketCiv-PS2-ISO
-          path: ps2/PocketCiv-PS2.iso
+          path: PocketCiv-PS2.iso
