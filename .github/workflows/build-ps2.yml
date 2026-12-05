@@ -15,8 +15,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ISO builder
-        run: apk add --no-cache cdrkit
+      - name: Install build tools & ISO builder
+        run: apk add --no-cache make cdrkit
 
       - name: Compile POCKETCIV.ELF
         run: make
