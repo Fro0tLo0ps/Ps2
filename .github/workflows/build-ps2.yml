@@ -15,11 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install build tools & ISO builder
-        run: apk add --no-cache make cdrkit
+      - name: Install ISO builder
+        run: apk add --no-cache cdrkit
 
-      - name: Compile POCKETCIV.ELF
-        run: make
+      - name: Compile POCKETCIV.ELF directly with ee-gcc
+        run: |
+          mips64r5900el-ps2-elf-gcc -O2 -G0 -Wall \
+            -I$PS2SDK/ee/include -I$PS2SDK/common/include \
+            -L$PS2SDK/ee/lib \
+            main.c -o POCKETCIV.ELF \
+            -lkernel -lpad -ldma -lgraph -lpacket -lmc
 
       - name: Package Bootable PS2 ISO
         run: |
