@@ -8,4 +8,5 @@ clean:
 	rm -f $(EE_BIN) $(EE_OBJS) PocketCiv-PS2.iso
 	rm -rf iso_root
 
-include $(PS2SDK)/samples/Makefile.Makefile
+include $(PS2SDK)/samples/Makefile.pref
+include $(PS2SDK)/samples/Makefile.eeglobal
